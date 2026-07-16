@@ -8,6 +8,9 @@ single method.
 
 from .instruments import Instrument, parse_instrument
 from .core import Order, Side, Fill, Position, MarketSnapshot
+from .portfolio import Portfolio
+from .engine import BacktestEngine, BacktestResult
+from .strategy import Strategy, NearestStraddle
 
 __all__ = [
     "Instrument",
@@ -17,5 +20,10 @@ __all__ = [
     "Fill",
     "Position",
     "MarketSnapshot",
+    "Portfolio",
+    "BacktestEngine",
+    "BacktestResult",
+    "Strategy",
+    "NearestStraddle",
 ]
 
