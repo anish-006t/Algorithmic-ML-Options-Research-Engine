@@ -10,7 +10,7 @@ from .analytics import compute_metrics
 from .data import Dataset
 from .engine import BacktestEngine
 from .portfolio import CostModel
-from .strategy import NearestStraddle, Strategy
+from .strategy import NearestStraddle, TimeWeightedStraddle, WidenedStrangle, Strategy
 
 LOT_SIZE = {"NIFTY": 50, "BANKNIFTY": 15, "FINNIFTY": 40}
 
@@ -82,12 +82,23 @@ def _cli() -> None:
     p.add_argument("--hysteresis", type=float, default=0.0)
     p.add_argument("--days", type=int, default=None,
                    help="limit to first N trading days (smoke test)")
+    p.add_argument("--config", type=str, default=None,
+                   help="YAML or JSON config file (overrides other flags)")
     args = p.parse_args()
 
-    dataset = Dataset(args.data_root)
-    dates = dataset.dates[: args.days] if args.days else None
-    run_all(args.data_root, tuple(args.underliers), args.out, args.lot_size,
-            args.slippage, args.fee_rate, args.hysteresis, dates)
+    if args.config:
+        from .config import RunConfig
+        cfg = RunConfig.from_file(args.config)
+        dataset = Dataset(cfg.data_root)
+        dates = dataset.dates[:args.days] if args.days else None
+        run_all(cfg.data_root, cfg.underliers, cfg.out_dir, cfg.lot_size,
+                dates=dates, strategy=cfg.strategy, cost_model=cfg.cost_model,
+                max_position=cfg.max_position)
+    else:
+        dataset = Dataset(args.data_root)
+        dates = dataset.dates[: args.days] if args.days else None
+        run_all(args.data_root, tuple(args.underliers), args.out, args.lot_size,
+                args.slippage, args.fee_rate, args.hysteresis, dates)
 
 
 if __name__ == "__main__":
