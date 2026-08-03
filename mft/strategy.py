@@ -221,8 +221,94 @@ class WidenedStrangle(Strategy):
 # Strategy registry — enables config-driven strategy construction.
 # ---------------------------------------------------------------------------
 
+import collections
+import warnings
+
+
+class MLDirectionalStrategy(Strategy):
+    """ML-driven directional options strategy.
+
+    Loads a pre-trained scikit-learn classifier (default: RandomForest) and
+    uses it to predict short-term market direction each second.
+
+    UP prediction  -> hold ATM Call (CE)
+    DOWN prediction -> hold ATM Put (PE)
+
+    Features are computed from a rolling 300-second futures price buffer.
+    The strategy stays flat until the buffer is full.
+    """
+
+    def __init__(self, model_path: str = "models/directional_model.joblib"):
+        warnings.filterwarnings("ignore", category=UserWarning)
+        try:
+            import joblib
+            self.model = joblib.load(model_path)
+        except Exception as e:
+            print(f"Warning: could not load ML model from {model_path}: {e}")
+            self.model = None
+
+        self.held_type: str | None = None
+        self.held_strike: int | None = None
+        self.history_len = 300
+        self.price_history: collections.deque = collections.deque(maxlen=self.history_len + 1)
+
+    def on_day_start(self, market) -> None:
+        self.held_type = None
+        self.held_strike = None
+        self.price_history.clear()
+
+    def _extract_features(self) -> list[float] | None:
+        if len(self.price_history) < self.history_len + 1:
+            return None
+        prices = list(self.price_history)
+        returns = [prices[i] / prices[i - 1] - 1 for i in range(1, len(prices))]
+        ret = returns[-1]
+        rolling_std = np.std(returns)
+        mom_1m = prices[-1] / prices[-61] - 1 if len(prices) >= 61 else 0.0
+        mom_5m = prices[-1] / prices[-301] - 1
+        return [ret, rolling_std, mom_1m, mom_5m]
+
+    def on_step(self, snapshot: MarketSnapshot, portfolio: Portfolio) -> list[Order]:
+        market = snapshot.market
+        self.price_history.append(market.futures_price)
+
+        if self.model is None:
+            return []
+
+        features = self._extract_features()
+        if features is None:
+            return []
+
+        X = np.array(features).reshape(1, -1)
+        pred = self.model.predict(X)[0]
+        target_type = "CE" if pred == 1 else "PE"
+        target_strike = market.nearest_strike(market.futures_price)
+        if target_strike is None:
+            return []
+
+        if self.held_type == target_type and self.held_strike == target_strike:
+            return []
+
+        orders: list[Order] = []
+        if self.held_strike is not None and self.held_type is not None:
+            orders.append(Order(market.symbol(self.held_strike, self.held_type),
+                                Side.SELL, reason="ml_roll_out"))
+
+        sym = market.symbol(target_strike, target_type)
+        if np.isfinite(market.price_at(sym)):
+            orders.append(Order(sym, Side.BUY, reason="ml_roll_in"))
+            self.held_type = target_type
+            self.held_strike = target_strike
+        else:
+            self.held_type = None
+            self.held_strike = None
+
+        return orders
+
+
 STRATEGY_REGISTRY: dict[str, type[Strategy]] = {
     "nearest_straddle": NearestStraddle,
     "time_weighted_straddle": TimeWeightedStraddle,
     "widened_strangle": WidenedStrangle,
+    "ml_directional": MLDirectionalStrategy,
 }

@@ -1,0 +1,10 @@
+strategy:
+  name: ml_directional
+  params:
+    model_path: models/directional_model.joblib
+
+engine:
+  lot_size: 1
+
+data:
+  underliers: ["NIFTY"]
