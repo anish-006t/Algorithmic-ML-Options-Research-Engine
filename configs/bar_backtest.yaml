@@ -1,0 +1,37 @@
+# 1-minute bar backtest of the XGBoost direction model (NIFTY futures, 1 lot).
+#
+# Usage: python -m mft.bar_engine --config configs/bar_backtest.yaml
+
+model: models/xgb_nifty_1m              # .json + .meta.json from xgb_train.py
+data: data/candles/NIFTY_INDEX_1m.parquet  # index candles used as a futures proxy
+period: ["2025-01-01", "2026-12-31"]     # test split only: the model never saw it
+
+signal:
+  p_enter: null        # null = threshold chosen on validation (model meta)
+  hold_bars: 5         # matches the 5-minute label horizon
+
+risk:
+  daily_loss_limit: 5000      # Rs, net, marked to market every bar
+  max_trades_per_day: 20
+  last_entry: "15:10"         # no new signals after this bar's close
+  flatten_at: "15:20"
+
+costs:                         # IndianFuturesCostModel (check current rates)
+  lot_size: 75                 # NIFTY lot size for most of 2025
+  per_unit_slippage: 0.5       # index points per fill
+  brokerage_cap: 20.0          # Rs per order
+  brokerage_rate: 0.0003
+  stt_sell_rate: 0.0002        # futures STT, sell side
+  exchange_rate: 0.0000173     # NSE transaction charge
+  sebi_rate: 0.000001
+  stamp_buy_rate: 0.00002
+  gst_rate: 0.18
+
+sweep: [0.52, 0.55, 0.57, 0.60]  # extra runs at these thresholds (report only)
+
+output: reports
+
+mlflow:
+  enabled: true
+  uri: sqlite:///mlflow.db
+  experiment: nifty-bar-backtest

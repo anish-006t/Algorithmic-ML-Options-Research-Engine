@@ -141,3 +141,53 @@ class VolatilityScaledCostModel(CostModel):
         """Reset the rolling window at the start of each trading day."""
         self._recent_futures.clear()
 
+
+
+@dataclass
+class IndianFuturesCostModel(CostModel):
+    """NSE index-futures charges for one order, plus fixed slippage.
+
+    Rates are configurable; defaults follow a typical discount broker in
+    2025 (check current rates before relying on them):
+
+    * brokerage: ``min(brokerage_cap, brokerage_rate * turnover)`` per order
+    * STT: ``stt_sell_rate`` on the sell side only
+    * exchange transaction charge: ``exchange_rate`` on turnover
+    * SEBI turnover fee: ``sebi_rate`` on turnover
+    * stamp duty: ``stamp_buy_rate`` on the buy side only
+    * GST: ``gst_rate`` on brokerage + exchange + SEBI charges
+
+    ``per_unit_slippage`` (index points) worsens every fill. ``fee`` returns
+    charges per contract unit because ``Portfolio`` multiplies by its
+    ``lot_size``; ``charges`` gives the rupee breakdown for one order.
+    """
+
+    per_unit_slippage: float = 0.5
+    lot_size: float = 75
+    brokerage_cap: float = 20.0
+    brokerage_rate: float = 0.0003
+    stt_sell_rate: float = 0.0002
+    exchange_rate: float = 0.0000173
+    sebi_rate: float = 0.000001
+    stamp_buy_rate: float = 0.00002
+    gst_rate: float = 0.18
+
+    def charges(self, price: float, signed_qty: int) -> dict[str, float]:
+        turnover = abs(signed_qty) * price * self.lot_size
+        buy = signed_qty > 0
+        brokerage = min(self.brokerage_cap, self.brokerage_rate * turnover)
+        exchange = self.exchange_rate * turnover
+        sebi = self.sebi_rate * turnover
+        out = {
+            "brokerage": brokerage,
+            "stt": 0.0 if buy else self.stt_sell_rate * turnover,
+            "exchange": exchange,
+            "sebi": sebi,
+            "stamp": self.stamp_buy_rate * turnover if buy else 0.0,
+            "gst": self.gst_rate * (brokerage + exchange + sebi),
+        }
+        out["total"] = sum(out.values())
+        return out
+
+    def fee(self, price: float, signed_qty: int) -> float:
+        return self.charges(price, signed_qty)["total"] / self.lot_size

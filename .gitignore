@@ -4,3 +4,24 @@ __pycache__/
 *.pyc
 .pytest_cache/
 .ipynb_checkpoints/
+.env
+data/
+mlruns/
+*.db
+plan.md
+PROJECT.md
+
+# secrets (keep the template)
+.env.*
+!.env.example
+
+# generated outputs (re-created by the scripts)
+reports/backtest_trades.csv
+*.log
+
+# editor / OS / tool clutter
+.vscode/
+.idea/
+.claude/
+.DS_Store
+Thumbs.db

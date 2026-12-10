@@ -1,0 +1,353 @@
+{
+  "valid": {
+    "n": 94849,
+    "accuracy": 0.5226939661989056,
+    "precision": 0.5263187492970419,
+    "recall": 0.5839642262895175,
+    "f1": 0.5536450219864729,
+    "roc_auc": 0.5314885883352986,
+    "log_loss": 0.6914580464363098,
+    "predicted_up_rate": 0.5624308110786619,
+    "actual_up_rate": 0.5069109848285169
+  },
+  "test": {
+    "n": 67586,
+    "accuracy": 0.5165122954458023,
+    "precision": 0.517447682629349,
+    "recall": 0.5920789752027266,
+    "f1": 0.5522533262081911,
+    "roc_auc": 0.5235346724140075,
+    "log_loss": 0.6923627853393555,
+    "predicted_up_rate": 0.5762288047820554,
+    "actual_up_rate": 0.5035954191696506
+  },
+  "baselines_valid": {
+    "majority": {
+      "accuracy": 0.5069109848285169,
+      "roc_auc": 0.5
+    },
+    "random": {
+      "accuracy": 0.4995308332191167,
+      "roc_auc": 0.5007608508757722
+    },
+    "momentum_15m": {
+      "accuracy": 0.49093822813102933,
+      "roc_auc": 0.4894558248795928
+    },
+    "reversal_5m": {
+      "accuracy": 0.5191831226475767,
+      "roc_auc": 0.5220167702848236
+    }
+  },
+  "baselines_test": {
+    "majority": {
+      "accuracy": 0.5035954191696506,
+      "roc_auc": 0.5
+    },
+    "random": {
+      "accuracy": 0.4994377533808777,
+      "roc_auc": 0.5018503429085956
+    },
+    "momentum_15m": {
+      "accuracy": 0.4945402894090492,
+      "roc_auc": 0.49489957989603006
+    },
+    "reversal_5m": {
+      "accuracy": 0.5091291095789069,
+      "roc_auc": 0.510758254300391
+    }
+  },
+  "tests": [
+    {
+      "name": "Accuracy above the majority-class rate (binomial)",
+      "statistic": 0.5165122954458023,
+      "pvalue": 9.52151392178125e-12,
+      "conclusion": "rate 0.5165 is significantly above 0.5036"
+    },
+    {
+      "name": "XGBoost vs majority (McNemar)",
+      "statistic": 873.0,
+      "pvalue": 2.564404559890464e-07,
+      "conclusion": "XGBoost is significantly more accurate than the majority class"
+    },
+    {
+      "name": "XGBoost vs 5-min reversal (McNemar)",
+      "statistic": 499.0,
+      "pvalue": 0.00034953180959703073,
+      "conclusion": "XGBoost is significantly more accurate than the 5-min reversal rule"
+    },
+    {
+      "name": "XGBoost vs 15-min momentum (McNemar)",
+      "statistic": 1485.0,
+      "pvalue": 2.740267435316209e-12,
+      "conclusion": "XGBoost is significantly more accurate than the 15-min momentum rule"
+    }
+  ],
+  "test_auc_ci95": {
+    "auc": 0.5235346724140075,
+    "low": 0.5165945874277366,
+    "high": 0.530499078481301,
+    "method": "block bootstrap by session, 500 resamples"
+  },
+  "auc_ci_excludes_0.5": true,
+  "walk_forward": [
+    {
+      "year": 2017,
+      "train_rows": 112089,
+      "test_rows": 43405,
+      "roc_auc": 0.5632768807612251,
+      "accuracy": 0.543232346503859,
+      "reversal_5m_auc": 0.5292884531243363
+    },
+    {
+      "year": 2018,
+      "train_rows": 155494,
+      "test_rows": 52842,
+      "roc_auc": 0.5491407282437085,
+      "accuracy": 0.5331175958517845,
+      "reversal_5m_auc": 0.5311388964201603
+    },
+    {
+      "year": 2019,
+      "train_rows": 208336,
+      "test_rows": 54856,
+      "roc_auc": 0.5595932391173254,
+      "accuracy": 0.5419461863788829,
+      "reversal_5m_auc": 0.5279836581050192
+    },
+    {
+      "year": 2020,
+      "train_rows": 263192,
+      "test_rows": 65630,
+      "roc_auc": 0.5484414213352471,
+      "accuracy": 0.5352582660368734,
+      "reversal_5m_auc": 0.5317231089921118
+    },
+    {
+      "year": 2021,
+      "train_rows": 328822,
+      "test_rows": 57694,
+      "roc_auc": 0.5407849846836825,
+      "accuracy": 0.5289284847644469,
+      "reversal_5m_auc": 0.5190725262285403
+    },
+    {
+      "year": 2022,
+      "train_rows": 386516,
+      "test_rows": 58272,
+      "roc_auc": 0.5295014809678165,
+      "accuracy": 0.5205244371224602,
+      "reversal_5m_auc": 0.5101955355502388
+    },
+    {
+      "year": 2023,
+      "train_rows": 444788,
+      "test_rows": 44671,
+      "roc_auc": 0.5292781378284455,
+      "accuracy": 0.5210091558281659,
+      "reversal_5m_auc": 0.5166918111762145
+    },
+    {
+      "year": 2024,
+      "train_rows": 489459,
+      "test_rows": 50178,
+      "roc_auc": 0.5351706090937326,
+      "accuracy": 0.52427358603372,
+      "reversal_5m_auc": 0.5263714931750262
+    },
+    {
+      "year": 2025,
+      "train_rows": 539637,
+      "test_rows": 46915,
+      "roc_auc": 0.5248647577720502,
+      "accuracy": 0.5183629969093041,
+      "reversal_5m_auc": 0.5134520541851408
+    },
+    {
+      "year": 2026,
+      "train_rows": 539637,
+      "test_rows": 20671,
+      "roc_auc": 0.5207564947645489,
+      "accuracy": 0.5123119345943592,
+      "reversal_5m_auc": 0.5055350218904429
+    }
+  ],
+  "confidence_valid": [
+    {
+      "threshold": 0.5,
+      "coverage": 1.0,
+      "trades": 181670,
+      "hit_rate": 0.514994220289536,
+      "gross_edge_bps": 0.13008459586468107,
+      "net_edge_bps": -2.8699154041353188
+    },
+    {
+      "threshold": 0.51,
+      "coverage": 0.7374470193207464,
+      "trades": 133972,
+      "hit_rate": 0.51989968053026,
+      "gross_edge_bps": 0.1682125111322515,
+      "net_edge_bps": -2.8317874888677483
+    },
+    {
+      "threshold": 0.52,
+      "coverage": 0.47974899543127647,
+      "trades": 87156,
+      "hit_rate": 0.5257928312451237,
+      "gross_edge_bps": 0.20838922085919134,
+      "net_edge_bps": -2.7916107791408087
+    },
+    {
+      "threshold": 0.53,
+      "coverage": 0.2812792425827049,
+      "trades": 51100,
+      "hit_rate": 0.5332681017612525,
+      "gross_edge_bps": 0.25548486778763563,
+      "net_edge_bps": -2.7445151322123644
+    },
+    {
+      "threshold": 0.55,
+      "coverage": 0.10223482137942423,
+      "trades": 18573,
+      "hit_rate": 0.5479997846336079,
+      "gross_edge_bps": 0.3422255122703301,
+      "net_edge_bps": -2.65777448772967
+    },
+    {
+      "threshold": 0.57,
+      "coverage": 0.033098475257334725,
+      "trades": 6013,
+      "hit_rate": 0.5513055047397306,
+      "gross_edge_bps": 0.4896129949734545,
+      "net_edge_bps": -2.5103870050265455
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.005278802223812407,
+      "trades": 959,
+      "hit_rate": 0.5766423357664233,
+      "gross_edge_bps": 0.8882200184607436,
+      "net_edge_bps": -2.1117799815392564
+    }
+  ],
+  "confidence_test": [
+    {
+      "threshold": 0.5,
+      "coverage": 1.0,
+      "trades": 124690,
+      "hit_rate": 0.5100328815462346,
+      "gross_edge_bps": 0.10806955094599889,
+      "net_edge_bps": -2.891930449054001
+    },
+    {
+      "threshold": 0.51,
+      "coverage": 0.7053572860694522,
+      "trades": 87951,
+      "hit_rate": 0.5149799320075952,
+      "gross_edge_bps": 0.13456885102106744,
+      "net_edge_bps": -2.8654311489789324
+    },
+    {
+      "threshold": 0.52,
+      "coverage": 0.4152057101611998,
+      "trades": 51772,
+      "hit_rate": 0.5209186432820829,
+      "gross_edge_bps": 0.14162792497594479,
+      "net_edge_bps": -2.858372075024055
+    },
+    {
+      "threshold": 0.53,
+      "coverage": 0.24540861336113562,
+      "trades": 30600,
+      "hit_rate": 0.5249673202614379,
+      "gross_edge_bps": 0.19598795376039235,
+      "net_edge_bps": -2.804012046239608
+    },
+    {
+      "threshold": 0.55,
+      "coverage": 0.09469885315582645,
+      "trades": 11808,
+      "hit_rate": 0.5399728997289973,
+      "gross_edge_bps": 0.3258879316758588,
+      "net_edge_bps": -2.674112068324141
+    },
+    {
+      "threshold": 0.57,
+      "coverage": 0.021485283503087656,
+      "trades": 2679,
+      "hit_rate": 0.5569242254572602,
+      "gross_edge_bps": 0.6857867013984492,
+      "net_edge_bps": -2.3142132986015507
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.0020771513353115725,
+      "trades": 259,
+      "hit_rate": 0.5598455598455598,
+      "gross_edge_bps": 0.9687313685603812,
+      "net_edge_bps": -2.0312686314396187
+    }
+  ],
+  "p_enter": 0.6,
+  "feature_importance": {
+    "mins_to_close": 0.12351349731295724,
+    "ret_5": 0.11972062108673594,
+    "mom_15": 0.11685096587389611,
+    "ret_1": 0.0663385536594135,
+    "rsi_14": 0.06378274152893261,
+    "tod_cos": 0.06195960006307444,
+    "tod_sin": 0.060849992766017755,
+    "ret_15": 0.056546647669458446,
+    "vwap_dist": 0.05546987049864536,
+    "mom_30": 0.046590632006302604,
+    "vol_15": 0.04202939247890069,
+    "gap": 0.04200327946748043,
+    "vol_5": 0.04122489510475444,
+    "atr_14": 0.03969798932474335,
+    "vol_30": 0.03427580544913607,
+    "hl_range": 0.029145515709551036
+  },
+  "best_params": {
+    "max_depth": 6,
+    "learning_rate": 0.04591442091901332,
+    "subsample": 0.6275578082795186,
+    "colsample_bytree": 0.7487977572353972,
+    "min_child_weight": 4.776236339754918,
+    "reg_lambda": 0.05837545031162074
+  },
+  "n_trees": 32,
+  "optuna_best_valid_auc": 0.5314885883352986,
+  "features": [
+    "ret_1",
+    "ret_5",
+    "ret_15",
+    "vol_5",
+    "vol_15",
+    "vol_30",
+    "hl_range",
+    "atr_14",
+    "mom_15",
+    "mom_30",
+    "rsi_14",
+    "vwap_dist",
+    "tod_sin",
+    "tod_cos",
+    "mins_to_close",
+    "gap"
+  ],
+  "splits": {
+    "train": [
+      "2015-01-01",
+      "2022-12-31"
+    ],
+    "valid": [
+      "2023-01-01",
+      "2024-12-31"
+    ],
+    "test": [
+      "2025-01-01",
+      "2099-12-31"
+    ]
+  },
+  "runtime_s": 128.1
+}

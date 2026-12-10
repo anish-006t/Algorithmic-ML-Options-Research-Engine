@@ -1,0 +1,75 @@
+{
+  "features": [
+    "ret_1",
+    "ret_5",
+    "ret_15",
+    "vol_5",
+    "vol_15",
+    "vol_30",
+    "hl_range",
+    "atr_14",
+    "mom_15",
+    "mom_30",
+    "rsi_14",
+    "vwap_dist",
+    "tod_sin",
+    "tod_cos",
+    "mins_to_close",
+    "gap"
+  ],
+  "horizon": 5,
+  "theta": 0.0003,
+  "p_enter": 0.6,
+  "best_params": {
+    "max_depth": 6,
+    "learning_rate": 0.04591442091901332,
+    "subsample": 0.6275578082795186,
+    "colsample_bytree": 0.7487977572353972,
+    "min_child_weight": 4.776236339754918,
+    "reg_lambda": 0.05837545031162074
+  },
+  "n_trees": 32,
+  "trained_on": {
+    "from": "2015-01-09 09:15:00",
+    "to": "2024-12-31 15:24:00",
+    "rows": 539637
+  },
+  "data": "data/candles/NIFTY_INDEX_1m.parquet",
+  "splits": {
+    "train": [
+      "2015-01-01",
+      "2022-12-31"
+    ],
+    "valid": [
+      "2023-01-01",
+      "2024-12-31"
+    ],
+    "test": [
+      "2025-01-01",
+      "2099-12-31"
+    ]
+  },
+  "test_metrics": {
+    "n": 67586,
+    "accuracy": 0.5165122954458023,
+    "precision": 0.517447682629349,
+    "recall": 0.5920789752027266,
+    "f1": 0.5522533262081911,
+    "roc_auc": 0.5235346724140075,
+    "log_loss": 0.6923627853393555,
+    "predicted_up_rate": 0.5762288047820554,
+    "actual_up_rate": 0.5035954191696506
+  },
+  "test_auc_ci95": {
+    "auc": 0.5235346724140075,
+    "low": 0.5165945874277366,
+    "high": 0.530499078481301,
+    "method": "block bootstrap by session, 500 resamples"
+  },
+  "versions": {
+    "python": "3.14.10",
+    "xgboost": "3.4.1",
+    "pandas": "3.1.2"
+  },
+  "created": "2026-12-11T03:49:01"
+}

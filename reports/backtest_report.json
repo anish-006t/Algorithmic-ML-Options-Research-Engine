@@ -1,0 +1,138 @@
+{
+  "period": [
+    "2025-01-01",
+    "2026-12-31"
+  ],
+  "model": "models/xgb_nifty_1m",
+  "config": {
+    "p_enter": 0.6,
+    "hold_bars": 5,
+    "daily_loss_limit": 5000,
+    "max_trades_per_day": 20,
+    "last_entry": "15:10",
+    "flatten_at": "15:20"
+  },
+  "costs": {
+    "per_unit_slippage": 0.5,
+    "fee_rate": 0.0,
+    "lot_size": 75,
+    "brokerage_cap": 20.0,
+    "brokerage_rate": 0.0003,
+    "stt_sell_rate": 0.0002,
+    "exchange_rate": 1.73e-05,
+    "sebi_rate": 1e-06,
+    "stamp_buy_rate": 2e-05,
+    "gst_rate": 0.18
+  },
+  "summary": {
+    "sessions": 337,
+    "trades": 87,
+    "trades_per_day": 0.258160237388724,
+    "gross_pnl": 1623.7500000001091,
+    "slippage": 6525.0,
+    "charges": 46506.9516048975,
+    "net_pnl": -51408.2016048974,
+    "avg_gross_per_trade": 18.66379310344953,
+    "avg_cost_per_trade": 609.5626621252586,
+    "avg_net_per_trade": -590.8988690218091,
+    "gross_hit_rate": 0.4942528735632184,
+    "win_rate": 0.3333333333333333,
+    "sharpe": -2.8031415178186294,
+    "max_drawdown": -51408.20160489738,
+    "loss_limit_days": 1
+  },
+  "reconciliation": {
+    "trade_pnl_matches_portfolio": "True",
+    "flat_at_end": "True",
+    "daily_equity_matches_trades": true,
+    "no_overnight_positions": true,
+    "hold_never_exceeded": true,
+    "trade_cap_respected": true,
+    "no_late_entries": true
+  },
+  "tests": {
+    "daily_net_mean_gt_0": {
+      "name": "Daily net PnL > 0 (t-test)",
+      "statistic": -3.241602091611409,
+      "pvalue": 0.9993461669013082,
+      "conclusion": "mean is not significantly above zero"
+    },
+    "daily_gross_mean_gt_0": {
+      "name": "Daily gross PnL > 0 (t-test)",
+      "statistic": 0.09754571184992876,
+      "pvalue": 0.461175597775689,
+      "conclusion": "mean is not significantly above zero"
+    },
+    "net_win_rate_gt_50": {
+      "name": "Net win rate > 50% (binomial)",
+      "statistic": 0.3333333333333333,
+      "pvalue": 0.9994156812512809,
+      "conclusion": "rate 0.3333 is not significantly above 0.5000"
+    },
+    "gross_hit_rate_gt_50": {
+      "name": "Gross hit rate > 50% (binomial)",
+      "statistic": 0.4942528735632184,
+      "pvalue": 0.584813495157123,
+      "conclusion": "rate 0.4943 is not significantly above 0.5000"
+    }
+  },
+  "bootstrap_ci": {
+    "mean_daily_net": {
+      "estimate": -152.5465922993988,
+      "low": -247.46486537863848,
+      "high": -61.06150115588706
+    },
+    "mean_daily_gross": {
+      "estimate": 4.818249258160561,
+      "low": -90.24452893175133,
+      "high": 102.83762982196384
+    },
+    "sharpe_net": {
+      "estimate": -2.8031415178186294,
+      "low": -4.469451369878453,
+      "high": -1.1285857904806074
+    }
+  },
+  "exit_reasons": {
+    "hold": 86,
+    "loss_limit": 1
+  },
+  "sweep": [
+    {
+      "p_enter": 0.52,
+      "trades": 3013,
+      "gross_pnl": 30584.999999999665,
+      "net_pnl": -1802391.9567025455,
+      "gross_hit_rate": 0.4981745768337205,
+      "win_rate": 0.2923996017258546,
+      "sharpe": -59.02096867183971
+    },
+    {
+      "p_enter": 0.55,
+      "trades": 2426,
+      "gross_pnl": 47538.750000000175,
+      "net_pnl": -1430853.2800452122,
+      "gross_hit_rate": 0.5148392415498764,
+      "win_rate": 0.2699917559769167,
+      "sharpe": -26.62292673586818
+    },
+    {
+      "p_enter": 0.57,
+      "trades": 952,
+      "gross_pnl": 108607.50000000262,
+      "net_pnl": -472939.41119973734,
+      "gross_hit_rate": 0.5661764705882353,
+      "win_rate": 0.2846638655462185,
+      "sharpe": -9.92353627071861
+    },
+    {
+      "p_enter": 0.6,
+      "trades": 87,
+      "gross_pnl": 1623.7500000001091,
+      "net_pnl": -51408.2016048974,
+      "gross_hit_rate": 0.4942528735632184,
+      "win_rate": 0.3333333333333333,
+      "sharpe": -2.8031415178186294
+    }
+  ]
+}

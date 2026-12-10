@@ -474,7 +474,10 @@ class TestConfig:
     def test_all_yaml_configs_parse(self):
         """Every YAML config in configs/ must parse without error."""
         configs_dir = _PROJECT_ROOT / "configs"
+        import yaml
         for yaml_file in configs_dir.glob("*.yaml"):
+            if "strategy" not in yaml.safe_load(yaml_file.read_text()):
+                continue  # e.g. bar_backtest.yaml, read by mft.bar_engine
             cfg = RunConfig.from_file(yaml_file)
             assert isinstance(cfg.strategy, Strategy), f"Failed to parse {yaml_file.name}"
 
